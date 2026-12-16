@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081525">
+  <meta name="description" content="Kişisel hava istasyonu canlı ölçüm paneli">
+  <title>Hava İstasyonu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>HAVA<span class="brand-light"> İSTASYONU</span></span></a>
+    <div class="top-actions"><span class="connection"><i id="statusDot"></i><span id="connectionText">Bağlantı bekleniyor</span></span><button class="icon-button" id="settingsButton" aria-label="Bağlantı ayarları" title="Bağlantı ayarları">⚙</button></div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">KİŞİSEL METEOROLOJİ PANELİ</p><h1>Hava durumu <span>istasyonun.</span></h1><p class="sub">Sensörlerinden gelen ölçümleri anlık olarak takip et.</p></div>
+      <div class="updated"><span class="pulse"></span><span id="lastUpdated">Henüz ölçüm alınmadı</span></div>
+    </section>
+
+    <section class="hero-grid">
+      <article class="panel temperature-card">
+        <div class="card-heading"><span>SICAKLIK</span><span class="symbol">℃</span></div>
+        <div class="temperature-value"><strong id="temperature">--</strong><span>°C</span></div>
+        <p class="muted">Dış ortam sıcaklığı</p>
+        <div class="temperature-bottom"><span class="mini-icon">◉</span><span id="temperatureNote">Sensör verisi bekleniyor</span></div>
+      </article>
+      <article class="panel wind-card">
+        <div class="card-heading"><span>RÜZGÂR</span><span class="symbol">↗</span></div>
+        <div class="wind-reading"><strong id="windSpeed">--</strong><span>km/sa</span></div>
+        <div class="compass-wrap"><div class="compass">
+          <span class="north">K</span><span class="east">D</span><span class="south">G</span><span class="west">B</span>
+          <div class="needle" id="windNeedle"><div></div></div><span class="compass-center"></span>
+        </div></div>
+        <div class="wind-direction"><strong id="windDirection">--</strong><span id="windDegrees">Yön bilgisi bekleniyor</span></div>
+      </article>
+    </section>
+
+    <section class="metric-grid">
+      <article class="panel metric"><div class="metric-top"><span>YAĞIŞ MİKTARI</span><span class="metric-icon rain">▤</span></div><div class="metric-value"><strong id="rainfall">--</strong><small>mm</small></div><p class="muted">Ölçüm dönemindeki toplam</p></article>
+      <article class="panel metric"><div class="metric-top"><span>NEM</span><span class="metric-icon humidity">◌</span></div><div class="metric-value"><strong id="humidity">--</strong><small>%</small></div><p class="muted">Bağıl nem</p></article>
+      <article class="panel metric"><div class="metric-top"><span>SON ÖLÇÜM</span><span class="metric-icon clock">◷</span></div><div class="metric-value"><strong id="measurementAge">--</strong><small></small></div><p class="muted">Verinin güncelliği</p></article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading"><div><p class="eyebrow">İSTASYON KAYDI</p><h2>Son ölçümler</h2></div><span class="live-label">● CANLI TAKİP</span></div>
+      <div class="chart-legend"><span><i class="legend-temp"></i>Sıcaklık (°C)</span><span><i class="legend-wind"></i>Rüzgâr (km/sa)</span></div>
+      <div class="chart-wrap"><canvas id="historyChart" aria-label="Son ölçümlerin grafiği"></canvas><div class="empty-chart" id="emptyChart">Ölçüm geldikçe grafik burada oluşacak.</div></div>
+      <div class="table-wrap"><table><thead><tr><th>SAAT</th><th>SICAKLIK</th><th>RÜZGÂR</th><th>YÖN</th><th>YAĞIŞ</th><th>NEM</th></tr></thead><tbody id="historyRows"><tr><td colspan="6" class="empty-row">Henüz kayıt bulunmuyor.</td></tr></tbody></table></div>
+    </section>
+    <footer><span>Hava İstasyonu</span><span>Veriler bağlı sensörlerden alınır.</span></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-heading"><div><p class="eyebrow">BAĞLANTI</p><h2>İstasyon ayarları</h2></div><button class="icon-button close-button" value="cancel" aria-label="Kapat">×</button></div>
+      <label for="apiUrl">ESP32 veri adresi</label><input id="apiUrl" type="url" placeholder="https://sunucu-adresin/telemetry" autocomplete="url">
+      <p class="help">ESP32 veya sunucunun JSON veri adresini gir. Site bu adresten düzenli olarak ölçüm çeker.</p>
+      <label class="check-label"><input type="checkbox" id="demoMode"> Demo verilerini göster (gerçek ölçüm değildir)</label>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Vazgeç</button><button class="primary-button" id="saveSettings" value="save">Kaydet ve bağlan</button></div>
+      <p class="help">Beklenen alanlar: temperature, windSpeed, windDirectionDeg, rainfall, humidity, updatedAt.</p>
+    </form>
+  </dialog>
+</body>
+</html>
